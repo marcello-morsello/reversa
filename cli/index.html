@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -560,6 +560,17 @@
     <span class="md-ellipsis">
       
         uninstall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        export-diagrams
       
     </span>
   </a>
@@ -2358,6 +2369,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#export-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        export-diagrams
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2413,7 +2435,7 @@
 <li>Do not render the full selection and continue to the next question.</li>
 <li>Render a short summary, one line per team.</li>
 </ul>
-<p>There is no agent selection: the installer always installs <strong>all</strong> agents shipped with the package. The final installation summary breaks the count down by team (Discovery, Migration, Code Forward, New Project, Documentation, Translators and Pricing).</p>
+<p>There is no agent selection: the installer always installs <strong>all</strong> agents shipped with the package. The final installation summary breaks the count down by team (Discovery, Migration, Code Forward, Ideation, New Project, Documentation, Bug, Code Quality, Translators, Pricing and Front-end, the bundled Impeccable).</p>
 <hr />
 <h3 id="status"><code>status</code><a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>npx<span class="w"> </span>reversa<span class="w"> </span>status
@@ -2440,6 +2462,16 @@
 <p class="admonition-title">Your files stay intact</p>
 <p><code>uninstall</code> removes <strong>only</strong> what Reversa created. No original project file is touched. Specifications generated in <code>_reversa_sdd/</code> are also preserved by default.</p>
 </div>
+<hr />
+<h3 id="export-diagrams"><code>export-diagrams</code><a class="headerlink" href="#export-diagrams" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>npx<span class="w"> </span>reversa<span class="w"> </span>export-diagrams<span class="w"> </span><span class="o">[</span>--format<span class="o">=</span>svg<span class="p">|</span>png<span class="o">]</span><span class="w"> </span><span class="o">[</span>--output<span class="o">=</span>&lt;folder&gt;<span class="o">]</span>
+</code></pre></div>
+<p>Exports the Mermaid diagrams of the specifications as images: each <code>mermaid</code> code block in the <code>.md</code> files of the output folder (<code>_reversa_sdd/</code> by default) becomes one file.</p>
+<ul>
+<li><code>--format=svg|png</code>: image format (default <code>svg</code>).</li>
+<li><code>--output=&lt;folder&gt;</code>: destination folder, which must be inside the project (default <code>&lt;output folder&gt;/diagrams/</code>).</li>
+</ul>
+<p>Requires the Mermaid CLI: <code>npm install -g @mermaid-js/mermaid-cli</code> (or installed in the project's <code>node_modules</code>).</p>
 
 
 
@@ -2501,10 +2533,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

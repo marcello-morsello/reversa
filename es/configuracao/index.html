@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -547,6 +547,17 @@
     <span class="md-ellipsis">
       
         Nivel de documentación (doc_level)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#politica-de-edicion-del-legado-reversareversa-configjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Política de edición del legado (.reversa/reversa-config.json)
       
     </span>
   </a>
@@ -2273,6 +2284,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#politica-de-edicion-del-legado-reversareversa-configjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Política de edición del legado (.reversa/reversa-config.json)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2369,12 +2391,12 @@
 <tbody>
 <tr>
 <td><code>essencial</code></td>
-<td>Proyectos simples, scripts, prototipos <strong>(por defecto)</strong></td>
+<td>Proyectos simples, scripts, prototipos</td>
 <td>Análisis de código, dominio, arquitectura (C4 contexto), specs SDD</td>
 </tr>
 <tr>
 <td><code>completo</code></td>
-<td>Proyectos medianos, equipos pequeños</td>
+<td>Proyectos medianos, equipos pequeños <strong>(por defecto)</strong></td>
 <td>Todo lo esencial + diagramas C4 completos, ERD, ADRs, OpenAPI, user stories, matrices de trazabilidad</td>
 </tr>
 <tr>
@@ -2385,6 +2407,17 @@
 </tbody>
 </table>
 <p>La elección se guarda en <code>.reversa/state.json</code> en el campo <code>doc_level</code>. Puedes editarlo manualmente en cualquier momento para ajustar el nivel durante un análisis en curso.</p>
+<h2 id="politica-de-edicion-del-legado-reversareversa-configjson">Política de edición del legado (<code>.reversa/reversa-config.json</code>)<a class="headerlink" href="#politica-de-edicion-del-legado-reversareversa-configjson" title="Permanent link">&para;</a></h2>
+<p>El instalador crea <code>.reversa/reversa-config.json</code> con el valor seguro por defecto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"allowLegacyEdits"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"allowedPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>allowLegacyEdits: false</code> (o config ausente/inválida) bloquea cualquier escritura fuera de las carpetas de Reversa.</li>
+<li><code>allowLegacyEdits: true</code> con <code>allowedPaths</code> permite solo rutas que coincidan con los globs (relativas a la raíz, separador <code>/</code>, <code>*</code> y <code>**</code>).</li>
+<li><code>allowLegacyEdits: true</code> con <code>allowedPaths</code> vacío permite todo el proyecto (usar con cuidado).</li>
+<li>El agente nunca debe editar este archivo; pertenece al usuario.</li>
+</ul>
+<p>El equipo Front-end incluye <strong>Impeccable</strong> vendorizado (Apache 2.0); ver <code>agents/impeccable/</code> y los archivos de entrada de las engines. Hermes es soportado como engine cuando el instalador lo detecta.</p>
 
 
 
@@ -2446,10 +2479,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
