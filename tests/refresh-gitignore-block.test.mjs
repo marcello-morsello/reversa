@@ -6,7 +6,11 @@ import { tmpdir } from 'node:os';
 
 function project(t) {
   const root = mkdtempSync(join(tmpdir(), 'reversa test-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const cwd = process.cwd();
+  t.after(() => {
+    process.chdir(cwd);
+    rmSync(root, { recursive: true, force: true });
+  });
   return root;
 }
 import { readFileSync } from 'node:fs';
@@ -15,8 +19,6 @@ import update from '../lib/commands/update.js';
 import { saveManifest } from '../lib/installer/manifest.js';
 
 async function runUpdate(t, root, state, manifest) {
-  const cwd = process.cwd();
-  t.after(() => process.chdir(cwd));
   process.chdir(root);
   t.mock.method(globalThis, 'fetch', async () => ({ ok: false }));
   t.mock.method(inquirer, 'prompt', async () => ({ confirm: true }));
