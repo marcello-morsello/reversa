@@ -395,10 +395,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#safety-guarantee" class="md-nav__link">
+  <a href="#protecting-your-project" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Safety guarantee
+        Protecting your project
       
     </span>
   </a>
@@ -2239,10 +2239,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#safety-guarantee" class="md-nav__link">
+  <a href="#protecting-your-project" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Safety guarantee
+        Protecting your project
       
     </span>
   </a>
@@ -2321,20 +2321,20 @@
 </ul>
 </div>
 <hr />
-<h2 id="safety-guarantee">Safety guarantee<a class="headerlink" href="#safety-guarantee" title="Permanent link">&para;</a></h2>
+<h2 id="protecting-your-project">Protecting your project<a class="headerlink" href="#protecting-your-project" title="Permanent link">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">💾 Back up your project before starting</p>
-<p>Although Reversa never modifies your files, AI agents can make mistakes. <strong>We strongly recommend:</strong></p>
+<p>Before installing Reversa or starting the analysis, take the following precautions.</p>
 <ol>
 <li><strong>Version the project in Git</strong> — make sure all files are committed before starting the analysis</li>
 <li><strong>Have the repository on GitHub</strong> (or GitLab, Bitbucket) — so you have a safe remote copy</li>
 <li><strong>Make a local copy of the folder</strong> — a simple <code>cp -r my-project my-project-backup</code> protects against any unexpected event</li>
 </ol>
-<p>If something unexpected happens during analysis, you can restore the original state with <code>git restore .</code> or from the backup copy.</p>
+<p>Check your backup before restoring files.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Reversa never touches your files</p>
-<p>Agents write <strong>only</strong> to <code>.reversa/</code> and <code>_reversa_sdd/</code>. No file in your project is modified, deleted, or overwritten. Ever.</p>
+<div class="admonition note">
+<p class="admonition-title">Files that can change</p>
+<p>The installer can update entry files and <code>.gitignore</code>. Reinstalling can replace skills and configuration files. Review the changes before committing.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">No API keys</p>

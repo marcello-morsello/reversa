@@ -2307,7 +2307,7 @@
 <p>The installer does all of this for you:</p>
 <ol>
 <li>Detects the AI engines present in the environment (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)</li>
-<li>Installs all the agents bundled with the package, from every team (there is no team or agent selection)</li>
+<li>Installs all the agents bundled with the package, from all 11 Teams, including the translators (there is no team or agent selection)</li>
 <li>Collects project name, language, and preferences</li>
 <li>Copies agents to <code>.agents/skills/</code> and <code>.claude/skills/</code> (for Claude Code)</li>
 <li>Creates the engine entry file (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, etc.)</li>
@@ -2325,21 +2325,21 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>├── AGENTS.md               ← entry point for Codex (if detected)
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>└── _reversa_sdd/           ← where specs will be generated (empty initially)
 </code></pre></div>
-<div class="admonition success">
-<p class="admonition-title">Your files stay intact</p>
-<p>The installer <strong>only creates new files</strong>. It never modifies or deletes any existing file in your project.</p>
+<div class="admonition note">
+<p class="admonition-title">Files that can change</p>
+<p>The installer can update entry files and <code>.gitignore</code>. Reinstalling can replace skills and configuration files. Review the changes before committing.</p>
 </div>
 <hr />
 <h2 id="backup-before-starting">Backup before starting<a class="headerlink" href="#backup-before-starting" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Strong recommendation: make a backup</p>
-<p>Although Reversa never modifies your files, AI agents can make mistakes. Before starting the analysis:</p>
+<p>Before installing Reversa or starting the analysis, take the following precautions.</p>
 <ol>
 <li>Make sure all files are committed in Git</li>
 <li>Have the repository on GitHub, GitLab, or Bitbucket</li>
 <li>Make a local copy of the folder as extra safety: <code>cp -r my-project my-project-backup</code></li>
 </ol>
-<p>If something unexpected happens, <code>git restore .</code> fixes it.</p>
+<p>Check your backup before restoring files.</p>
 </div>
 <hr />
 <h2 id="adding-another-engine-later">Adding another engine later<a class="headerlink" href="#adding-another-engine-later" title="Permanent link">&para;</a></h2>

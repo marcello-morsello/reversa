@@ -2307,7 +2307,7 @@
 <p>El instalador hace todo esto por ti:</p>
 <ol>
 <li>Detecta los motores de IA presentes en el entorno (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)</li>
-<li>Instala todos los agentes incluidos en el paquete, de todos los equipos (no hay selección de equipos ni de agentes)</li>
+<li>Instala todos los agentes incluidos en el paquete, de los 11 Teams, incluidos los traductores (no hay selección de equipos ni de agentes)</li>
 <li>Recopila el nombre del proyecto, idioma y preferencias</li>
 <li>Copia los agentes a <code>.agents/skills/</code> y <code>.claude/skills/</code> (para Claude Code)</li>
 <li>Crea el archivo de entrada del motor (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, etc.)</li>
@@ -2325,21 +2325,21 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>├── AGENTS.md               ← punto de entrada para Codex (si se detecta)
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>└── _reversa_sdd/           ← donde se generarán las specs (vacío inicialmente)
 </code></pre></div>
-<div class="admonition success">
-<p class="admonition-title">Tus archivos quedan intactos</p>
-<p>El instalador <strong>solo crea archivos nuevos</strong>. Nunca modifica ni elimina ningún archivo existente en tu proyecto.</p>
+<div class="admonition note">
+<p class="admonition-title">Archivos que pueden cambiar</p>
+<p>El instalador puede actualizar archivos de entrada y <code>.gitignore</code>. Una reinstalación puede reemplazar skills y configuraciones. Revisa los cambios antes del commit.</p>
 </div>
 <hr />
 <h2 id="backup-antes-de-empezar">Backup antes de empezar<a class="headerlink" href="#backup-antes-de-empezar" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Recomendación fuerte: haz un backup</p>
-<p>Aunque Reversa nunca modifica tus archivos, los agentes de IA pueden cometer errores. Antes de iniciar el análisis:</p>
+<p>Antes de instalar Reversa o iniciar el análisis, toma estas precauciones.</p>
 <ol>
 <li>Asegúrate de que todos los archivos están commiteados en Git</li>
 <li>Ten el repositorio en GitHub, GitLab o Bitbucket</li>
 <li>Haz una copia local de la carpeta como seguridad extra: <code>cp -r mi-proyecto mi-proyecto-backup</code></li>
 </ol>
-<p>Si algo inesperado ocurre, <code>git restore .</code> lo resuelve.</p>
+<p>Comprueba la copia de seguridad antes de restaurar archivos.</p>
 </div>
 <hr />
 <h2 id="agregar-otro-motor-despues">Agregar otro motor después<a class="headerlink" href="#agregar-otro-motor-despues" title="Permanent link">&para;</a></h2>

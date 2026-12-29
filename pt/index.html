@@ -395,10 +395,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#garantia-de-seguranca" class="md-nav__link">
+  <a href="#como-proteger-seu-projeto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Garantia de segurança
+        Como proteger seu projeto
       
     </span>
   </a>
@@ -2239,10 +2239,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#garantia-de-seguranca" class="md-nav__link">
+  <a href="#como-proteger-seu-projeto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Garantia de segurança
+        Como proteger seu projeto
       
     </span>
   </a>
@@ -2321,20 +2321,20 @@
 </ul>
 </div>
 <hr />
-<h2 id="garantia-de-seguranca">Garantia de segurança<a class="headerlink" href="#garantia-de-seguranca" title="Permanent link">&para;</a></h2>
+<h2 id="como-proteger-seu-projeto">Como proteger seu projeto<a class="headerlink" href="#como-proteger-seu-projeto" title="Permanent link">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">💾 Faça backup do projeto antes de começar</p>
-<p>Embora o Reversa nunca modifique seus arquivos, agentes de IA podem cometer erros. <strong>Recomendamos fortemente:</strong></p>
+<p>Antes de instalar o Reversa ou iniciar a análise, tome estes cuidados.</p>
 <ol>
 <li><strong>Versione o projeto no Git</strong> — confirme que todos os arquivos estão commitados antes de iniciar a análise</li>
 <li><strong>Tenha o repositório no GitHub</strong> (ou GitLab, Bitbucket) — para ter uma cópia remota segura</li>
 <li><strong>Faça uma cópia local da pasta</strong> — um simples <code>cp -r meu-projeto meu-projeto-backup</code> protege contra qualquer imprevisto</li>
 </ol>
-<p>Se algo inesperado acontecer durante a análise, você pode restaurar o estado original com <code>git restore .</code> ou a partir da cópia de backup.</p>
+<p>Confira o backup antes de restaurar arquivos.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">O Reversa nunca toca nos seus arquivos</p>
-<p>Os agentes escrevem <strong>apenas</strong> em <code>.reversa/</code> e <code>_reversa_sdd/</code>. Nenhum arquivo do seu projeto é modificado, apagado ou sobrescrito. Nunca.</p>
+<div class="admonition note">
+<p class="admonition-title">Arquivos que podem mudar</p>
+<p>O instalador pode atualizar arquivos de entrada e o <code>.gitignore</code>. Uma reinstalação pode substituir skills e configurações. Confira as mudanças antes do commit.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Sem chaves de API</p>

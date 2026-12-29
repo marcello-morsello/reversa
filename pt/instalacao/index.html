@@ -2307,7 +2307,7 @@
 <p>O instalador faz tudo isso pra você:</p>
 <ol>
 <li>Detecta as engines de IA presentes no ambiente (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)</li>
-<li>Instala todos os agentes que vêm no pacote, de todos os times (não há seleção de times nem de agentes)</li>
+<li>Instala todos os agentes que vêm no pacote, dos 11 Teams, inclusive os tradutores (não há seleção de times nem de agentes)</li>
 <li>Coleta nome do projeto, idioma e preferências</li>
 <li>Copia os agentes para <code>.agents/skills/</code> e <code>.claude/skills/</code> (para Claude Code)</li>
 <li>Cria o arquivo de entrada da engine escolhida (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, etc.)</li>
@@ -2325,21 +2325,21 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>├── AGENTS.md               ← ponto de entrada para Codex (se detectado)
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>└── _reversa_sdd/           ← onde as especificações serão geradas (vazio inicialmente)
 </code></pre></div>
-<div class="admonition success">
-<p class="admonition-title">Seus arquivos ficam intactos</p>
-<p>O instalador <strong>só cria arquivos novos</strong>. Jamais modifica ou apaga qualquer arquivo já existente no seu projeto.</p>
+<div class="admonition note">
+<p class="admonition-title">Arquivos que podem mudar</p>
+<p>O instalador pode atualizar arquivos de entrada e o <code>.gitignore</code>. Uma reinstalação pode substituir skills e configurações. Confira as mudanças antes do commit.</p>
 </div>
 <hr />
 <h2 id="backup-antes-de-comecar">Backup antes de começar<a class="headerlink" href="#backup-antes-de-comecar" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Recomendação forte: faça um backup</p>
-<p>Embora o Reversa nunca modifique seus arquivos, agentes de IA podem cometer erros. Antes de iniciar a análise:</p>
+<p>Antes de instalar o Reversa ou iniciar a análise:</p>
 <ol>
 <li>Certifique-se de que todos os arquivos estão commitados no Git</li>
 <li>Tenha o repositório no GitHub, GitLab ou Bitbucket</li>
 <li>Faça uma cópia local da pasta como segurança extra: <code>cp -r meu-projeto meu-projeto-backup</code></li>
 </ol>
-<p>Se algo inesperado acontecer, <code>git restore .</code> resolve.</p>
+<p>Confira o backup antes de restaurar arquivos.</p>
 </div>
 <hr />
 <h2 id="instalando-em-outra-engine-depois">Instalando em outra engine depois<a class="headerlink" href="#instalando-em-outra-engine-depois" title="Permanent link">&para;</a></h2>
