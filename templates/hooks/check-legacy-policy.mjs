@@ -62,18 +62,13 @@ function isValidPattern(p) {
 }
 
 function main() {
-  let payload;
-  try {
-    payload = JSON.parse(readFileSync(0, 'utf8'));
-  } catch {
-    process.exit(0); // payload ilegível: não é uma escrita que sabemos julgar
-  }
-
-  const toolName = payload.tool_name ?? '';
+  const payload = JSON.parse(readFileSync(0, 'utf8'));
+  const toolName = payload?.tool_name;
+  if (typeof toolName !== 'string' || !toolName.trim()) deny('Ferramenta inválida.');
   if (!['Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(toolName)) process.exit(0);
 
   const target = payload.tool_input?.file_path ?? payload.tool_input?.notebook_path;
-  if (!target || typeof target !== 'string') process.exit(0);
+  if (!target || typeof target !== 'string') deny('Caminho de escrita inválido.');
 
   const projectRoot = resolve(payload.cwd ?? process.cwd());
   const abs = isAbsolute(target) ? resolve(target) : resolve(projectRoot, target);
@@ -139,4 +134,8 @@ function main() {
   deny(`A política do Reversa proíbe alterar \`${rel}\`. Estado atual: allowLegacyEdits=true, allowedPaths=${JSON.stringify(patterns)}, e o caminho não casa com nenhum padrão. Para liberar, adicione o glob correspondente em allowedPaths de \`${CONFIG_REL}\`.`);
 }
 
-main();
+try {
+  main();
+} catch {
+  deny('Não foi possível avaliar a política de edição do Reversa.');
+}
