@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  DISCOVERY_CORE, IDEATION_AGENT_IDS, NEW_PROJECT_AGENT_IDS, FORWARD_AGENT_IDS,
+  DISCOVERY_AGENT_IDS, IDEATION_AGENT_IDS, NEW_PROJECT_AGENT_IDS, FORWARD_AGENT_IDS,
   MIGRATION_AGENT_IDS, PRICING_AGENT_IDS, FRONTEND_AGENT_IDS, TRANSLATOR_AGENT_IDS,
   DOCS_AGENT_IDS, BUGS_AGENT_IDS, REFACTOR_AGENT_IDS,
 } from '../lib/installer/prompts.js';
@@ -24,9 +24,11 @@ export const CATALOG_HEADING = '## Catálogo completo dos agentes';
 // Descrições curtas o bastante ganham a frase seguinte, até este tamanho.
 const SUMMARY_MIN_LENGTH = 80;
 
-// Mesma ordem e nomes de time do README e do menu deste guia.
+// Mesma ordem e nomes de time do README e do menu deste guia. O primeiro (core)
+// recebe também os agentes que não estão em nenhum time, como no resumo do
+// install, que conta como Discovery todo agente fora dos demais times.
 const TEAMS = [
-  ['Reversa Agents Core', DISCOVERY_CORE],
+  ['Reversa Agents Core', DISCOVERY_AGENT_IDS],
   ['Ideation Agents', IDEATION_AGENT_IDS],
   ['Code New Project Agents', NEW_PROJECT_AGENT_IDS],
   ['Code Forward Agents', FORWARD_AGENT_IDS],
@@ -158,17 +160,16 @@ function tableCell(text) {
 
 export function renderCatalog(descriptions = agentDescriptions()) {
   const placed = new Set();
-  const groups = [];
-  for (const [team, ids] of TEAMS) {
+  const groups = TEAMS.map(([team, ids]) => {
     const members = ids.filter(id => descriptions.has(id) && !placed.has(id));
     members.forEach(id => placed.add(id));
-    if (members.length) groups.push([team, members]);
-  }
-  const others = [...descriptions.keys()].filter(id => !placed.has(id));
-  if (others.length) groups.push(['Outros agentes', others]);
+    return [team, members];
+  });
+  groups[0][1].push(...[...descriptions.keys()].filter(id => !placed.has(id)));
 
   const lines = [CATALOG_HEADING, '', INTRO];
   for (const [team, members] of groups) {
+    if (!members.length) continue;
     lines.push('', `### ${team}`, '', '| Comando | O que faz |', '|---|---|');
     for (const id of members) lines.push(`| \`/${id}\` | ${tableCell(summarize(descriptions.get(id)))} |`);
   }
