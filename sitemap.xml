@@ -345,6 +345,22 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/saidas/"/>
     </url>
     <url>
+        <loc>https://sandeco.github.io/reversa/upstream-divergence/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/upstream-divergence/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/upstream-divergence/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/upstream-divergence/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/upstream-divergence/npm-1.3.7-vs-github/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/upstream-divergence/npm-1.3.7-vs-github/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/upstream-divergence/npm-1.3.7-vs-github/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/upstream-divergence/npm-1.3.7-vs-github/"/>
+    </url>
+    <url>
         <loc>https://sandeco.github.io/reversa/pt/</loc>
         <lastmod>2026-12-29</lastmod>
         <changefreq>daily</changefreq>
@@ -689,6 +705,22 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/saidas/"/>
     </url>
     <url>
+        <loc>https://sandeco.github.io/reversa/pt/upstream-divergence/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/upstream-divergence/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/upstream-divergence/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/upstream-divergence/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/pt/upstream-divergence/npm-1.3.7-vs-github/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/upstream-divergence/npm-1.3.7-vs-github/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/upstream-divergence/npm-1.3.7-vs-github/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/upstream-divergence/npm-1.3.7-vs-github/"/>
+    </url>
+    <url>
         <loc>https://sandeco.github.io/reversa/es/</loc>
         <lastmod>2026-12-29</lastmod>
         <changefreq>daily</changefreq>
@@ -1031,5 +1063,21 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/saidas/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/saidas/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/saidas/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/es/upstream-divergence/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/upstream-divergence/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/upstream-divergence/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/upstream-divergence/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/es/upstream-divergence/npm-1.3.7-vs-github/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/upstream-divergence/npm-1.3.7-vs-github/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/upstream-divergence/npm-1.3.7-vs-github/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/upstream-divergence/npm-1.3.7-vs-github/"/>
     </url>
 </urlset>
