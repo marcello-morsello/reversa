@@ -25,3 +25,4 @@ registro das diferenças que afetam a integração.
   foi publicada de um commit que não está no GitHub e colide com a branch
   `chore/sync-impeccable`, que também usa 1.3.7.
 - [`hardening-stats.md`](hardening-stats.md) — estatísticas de quanto estamos à frente e inventário dos hardenings efetuados.
+- [`partial-imports.md`](partial-imports.md) — registro das boas ideias do upstream/npm reimplementadas por PRs parciais nossas (origem, subconjunto importado, descartes).
