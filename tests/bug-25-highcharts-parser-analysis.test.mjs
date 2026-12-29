@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as folder:
 print('ok')
 `;
 test('highcharts parser and analyzer bug fixes', t => {
-  const r = spawnSync('python3', ['-I', '-B', '-c', code], { cwd: new URL('../', import.meta.url), encoding: 'utf8' });
+  const r = spawnSync('python3', ['-E', '-B', '-c', code], { cwd: new URL('../', import.meta.url), encoding: 'utf8' });
   if (r.error?.code === 'ENOENT') return t.skip('python3 unavailable');
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert.match(r.stdout, /ok/);
