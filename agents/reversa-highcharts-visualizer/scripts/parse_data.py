@@ -52,6 +52,8 @@ def parse_number(value: str) -> float | None:
         if not re.fullmatch(r'[+-]?\d{1,3}(?:,\d{3})+\.\d+(?:[eE][+-]?\d+)?', value):
             return None
         value = value.replace(',', '')
+    elif re.fullmatch(r'[+-]?\d{1,3}(,\d{3}){2,}', value):
+        value = value.replace(',', '')
     # Formato BR sem milhar: 123,45
     elif ',' in value and '.' not in value:
         value = value.replace(',', '.')
