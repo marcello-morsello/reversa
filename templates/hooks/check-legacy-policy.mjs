@@ -110,6 +110,21 @@ function physicalRelative(root, target) {
   }
 }
 
+function isPolicyConfig(root, rel, abs) {
+  const normalized = rel.normalize('NFKC').toLowerCase().split('/')
+    .map(part => part.replace(/:.*$/, '').replace(/[. ]+$/, '')).join('/');
+  if (normalized === CONFIG_REL) return true;
+
+  try {
+    const config = statSync(join(root, CONFIG_REL), { bigint: true });
+    const target = statSync(abs, { bigint: true });
+    return config.dev === target.dev && config.ino === target.ino;
+  } catch (err) {
+    if (err.code === 'ENOENT') return false;
+    deny('Não foi possível verificar a identidade do arquivo de configuração.');
+  }
+}
+
 function main() {
   const payload = JSON.parse(readFileSync(0, 'utf8'));
   const toolName = payload?.tool_name;
@@ -119,10 +134,10 @@ function main() {
   const target = payload.tool_input?.file_path ?? payload.tool_input?.notebook_path;
   if (!target || typeof target !== 'string') deny('Caminho de escrita inválido.');
 
-  let projectRoot, rel;
+  let projectRoot, rel, abs;
   try {
     projectRoot = realpathSync(payload.cwd ?? process.cwd());
-    const abs = resolve(projectRoot, target);
+    abs = resolve(projectRoot, target);
     rel = physicalRelative(projectRoot, abs);
     if (rel === null) {
       const logical = relative(projectRoot, abs);
@@ -133,10 +148,8 @@ function main() {
     deny('Não foi possível verificar o caminho físico do destino.');
   }
 
-  // A config só muda pela mão do usuário (EC-07): agente nunca escreve nela.
-  // Comparação sem distinção de caixa: macOS (APFS) e Windows (NTFS) tratam
-  // `.reversa/REVERSA-CONFIG.JSON` como o mesmo arquivo.
-  if (rel.toLowerCase() === CONFIG_REL.toLowerCase()) {
+  // A config só muda pela mão do usuário (EC-07): agente nunca escreve nela
+  if (isPolicyConfig(projectRoot, rel, abs)) {
     deny(`A política do Reversa proíbe o agente de criar ou editar \`${CONFIG_REL}\`. Alterações nesse arquivo são ato exclusivo do usuário.`);
   }
 
