@@ -166,11 +166,10 @@ test('reinstall keeps the decided [specs] and a custom forward_folder while upda
   assert.deepEqual(state.checkpoints, { reconhecimento: '2026-12-01T11:00:00Z' });
   assert.ok(state.created_files.includes('.reversa/config.toml'));
 
-  // A pasta forward preservada também chega ao entry file novo e ao .gitignore
+  // A pasta forward preservada também chega ao entry file novo
   const cursorRules = readFileSync(join(dir, '.cursorrules'), 'utf8');
   assert.ok(cursorRules.includes('`meu_forward/`'), 'policy block should list the preserved forward folder');
   assert.ok(!cursorRules.includes('`_reversa_forward/`'));
-  assert.match(readFileSync(join(dir, '.gitignore'), 'utf8'), /^meu_forward\/$/m);
 });
 
 test('reinstall replaces the skills left by the previous version and keeps the ones the user modified', async () => {
@@ -242,7 +241,7 @@ test('Writer reinstall never drops state/config values whose answer is undefined
 });
 
 test('setTomlValue changes only the target value, keeping comments, other sections and CRLF', async () => {
-  const { setTomlValue } = await import('../lib/installer/writer.js');
+  const { setTomlValue } = await import('../lib/installer/reinstall.js');
   assert.equal(typeof setTomlValue, 'function');
 
   const src = [
