@@ -11,6 +11,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve, relative, isAbsolute } from 'node:path';
 
+import { statSync as statIdentity } from 'node:fs';
+
 const CONFIG_REL = '.reversa/reversa-config.json';
 
 function readJsonNoBom(filePath) {
@@ -38,6 +40,35 @@ function reversaFolders(projectRoot) {
     if (typeof state.forward_folder === 'string' && state.forward_folder) forward = state.forward_folder;
   } catch { /* defaults */ }
   return ['.reversa', output, '_reversa_docs', forward, '_reversa_bugs', '_reversa_refactor'];
+}
+
+// Pasta gravável como o agente a escreve: relativa à raiz, com `/`, sem `./` nem
+// barra final (F11). A que fica vazia ou sai da raiz não libera nada.
+function normalizeFolder(folder) {
+  const path = folder.replace(/\\/g, '/');
+  if (isAbsolute(path) || /^[A-Za-z]:/.test(path)) return null;
+  const parts = path.split('/').filter(part => part !== '' && part !== '.');
+  if (parts.length === 0 || parts.includes('..')) return null;
+  return parts.join('/');
+}
+
+// `rel` dentro de `folder`, também com outra grafia de caixa para a mesma pasta
+// física (APFS e NTFS não distinguem caixa). Na `.reversa/`, que guarda a config
+// protegida, vale só a grafia exata.
+function insideFolder(projectRoot, rel, folder) {
+  if (rel === folder || rel.startsWith(`${folder}/`)) return true;
+  const depth = folder.split('/').length;
+  const parts = rel.split('/');
+  const head = parts.slice(0, depth).join('/');
+  if (folder.toLowerCase() === '.reversa' || parts.length <= depth) return false;
+  if (head.toLowerCase() !== folder.toLowerCase()) return false;
+  try {
+    const a = statIdentity(join(projectRoot, head), { bigint: true });
+    const b = statIdentity(join(projectRoot, folder), { bigint: true });
+    return a.isDirectory() && a.dev === b.dev && a.ino === b.ino;
+  } catch {
+    return false;
+  }
 }
 
 // Glob simples relativo à raiz: `*` (sem `/`), `?` (um char sem `/`), `**` (qualquer coisa)
@@ -85,8 +116,8 @@ function main() {
   }
 
   // Pastas próprias do Reversa: sempre graváveis (RF-07)
-  for (const folder of reversaFolders(projectRoot)) {
-    if (rel === folder || rel.startsWith(`${folder}/`)) process.exit(0);
+  for (const folder of reversaFolders(projectRoot).map(normalizeFolder)) {
+    if (folder && insideFolder(projectRoot, rel, folder)) process.exit(0);
   }
 
   const configPath = join(projectRoot, '.reversa', 'reversa-config.json');
