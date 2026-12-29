@@ -1,6 +1,6 @@
 # Hardening statistics and inventory
 
-Snapshot: 2026-12-29.
+Snapshot collected: **2026-12-29T22:52:39Z** (UTC; 19:52:39 -03).
 
 ## Baseline vs official sources
 
