@@ -28,14 +28,15 @@ test('update rewrites each shared skills dir and entry file exactly once', async
     version: '1.0.0', engines, output_folder: '_reversa_sdd', forward_folder: '_reversa_forward',
   }));
   writeFileSync(join(dir, 'AGENTS.md'), 'agents entry\n');
-  // reversa-scout customizado em .agents/skills: deve ser mantido ali, sem
-  // impedir a atualização do irmão de prefixo `reversa` (BUG-07).
-  mkdirSync(join(dir, '.agents', 'skills', 'reversa-scout'), { recursive: true });
-  writeFileSync(join(dir, '.agents', 'skills', 'reversa-scout', 'SKILL.md'), 'customizado\n');
+  // Skill `reversa` customizada em .agents/skills: continua fora do update.
+  // Nenhum outro destino é prefixo de .agents/skills/reversa/SKILL.md, então o
+  // resultado não depende da checagem de fronteira de diretório (BUG-07).
+  mkdirSync(join(dir, '.agents', 'skills', 'reversa'), { recursive: true });
+  writeFileSync(join(dir, '.agents', 'skills', 'reversa', 'SKILL.md'), 'customizado\n');
   writeFileSync(join(dir, '.reversa', '_config', 'files-manifest.json'), JSON.stringify({
     'AGENTS.md': sha256('agents entry\n'), // intacto
     'CLAUDE.md': sha256('claude entry\n'), // ausente
-    '.agents/skills/reversa-scout/SKILL.md': sha256('original\n'), // modificado
+    '.agents/skills/reversa/SKILL.md': sha256('original\n'), // modificado
   }));
 
   const skillTargets = [];
@@ -62,9 +63,10 @@ test('update rewrites each shared skills dir and entry file exactly once', async
   const expected = listAllAgents().flatMap((agent) => [
     `.claude/skills/${agent}`,
     `.kiro/skills/${agent}`,
-    ...(agent === 'reversa-scout' ? [] : [`.agents/skills/${agent}`]),
+    ...(agent === 'reversa' ? [] : [`.agents/skills/${agent}`]),
   ]);
   assert.deepEqual([...skillTargets].sort(), expected.sort());
+  assert.equal(readFileSync(join(dir, '.agents', 'skills', 'reversa', 'SKILL.md'), 'utf8'), 'customizado\n');
 
   assert.deepEqual([...entryFiles].sort(), ['AGENTS.md', 'CLAUDE.md']);
   const agentsMd = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
