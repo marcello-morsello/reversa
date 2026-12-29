@@ -24,3 +24,4 @@ registro das diferenças que afetam a integração.
 - [`npm-1.3.7-vs-github.md`](npm-1.3.7-vs-github.md) — a `reversa@1.3.7` do npm
   foi publicada de um commit que não está no GitHub e colide com a branch
   `chore/sync-impeccable`, que também usa 1.3.7.
+- [`hardening-stats.md`](hardening-stats.md) — estatísticas de quanto estamos à frente e inventário dos hardenings efetuados.
