@@ -28,14 +28,14 @@ function deny(reason) {
   process.exit(0);
 }
 
-// Pastas sempre graváveis do Reversa (output_folder e forward_folder vêm do state.json)
+// Pastas sempre graváveis do Reversa (configuração protegida)
 function reversaFolders(projectRoot) {
   let output = '_reversa_sdd';
   let forward = '_reversa_forward';
   try {
-    const state = readJsonNoBom(join(projectRoot, '.reversa', 'state.json'));
-    if (typeof state.output_folder === 'string' && state.output_folder) output = state.output_folder;
-    if (typeof state.forward_folder === 'string' && state.forward_folder) forward = state.forward_folder;
+    const policy = readJsonNoBom(join(projectRoot, CONFIG_REL));
+    if (typeof policy.outputFolder === 'string' && policy.outputFolder) output = policy.outputFolder;
+    if (typeof policy.forwardFolder === 'string' && policy.forwardFolder) forward = policy.forwardFolder;
   } catch { /* defaults */ }
   return ['.reversa', output, '_reversa_docs', forward, '_reversa_bugs', '_reversa_refactor'];
 }
@@ -161,6 +161,12 @@ function main() {
   // A config só muda pela mão do usuário (EC-07): agente nunca escreve nela
   if (isPolicyConfig(projectRoot, rel, abs)) {
     deny(`A política do Reversa proíbe o agente de criar ou editar \`${CONFIG_REL}\`. Alterações nesse arquivo são ato exclusivo do usuário.`);
+  }
+
+  // Proteja a implementação da política antes de liberar .reversa/.
+  const path = rel.toLowerCase();
+  if (path === '.reversa/hooks' || path.startsWith('.reversa/hooks/')) {
+    deny(`O agente não pode alterar arquivos de controle da política: ${rel}.`);
   }
 
   // Pastas próprias do Reversa: sempre graváveis (RF-07)
