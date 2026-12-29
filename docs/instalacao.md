@@ -19,7 +19,7 @@ npx reversa install
 The installer does all of this for you:
 
 1. Detects the AI engines present in the environment (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
-2. Installs all the agents bundled with the package, from every team (there is no team or agent selection)
+2. Installs all the agents bundled with the package, from all 11 Teams, including the translators (there is no team or agent selection)
 3. Collects project name, language, and preferences
 4. Copies agents to `.agents/skills/` and `.claude/skills/` (for Claude Code)
 5. Creates the engine entry file (`CLAUDE.md`, `AGENTS.md`, etc.)
@@ -42,21 +42,21 @@ legacy-project/
 └── _reversa_sdd/           ← where specs will be generated (empty initially)
 ```
 
-!!! success "Your files stay intact"
-    The installer **only creates new files**. It never modifies or deletes any existing file in your project.
+!!! note "Files that can change"
+    The installer can update entry files and `.gitignore`. Reinstalling can replace skills and configuration files. Review the changes before committing.
 
 ---
 
 ## Backup before starting
 
 !!! warning "Strong recommendation: make a backup"
-    Although Reversa never modifies your files, AI agents can make mistakes. Before starting the analysis:
+    Before installing Reversa or starting the analysis, take the following precautions.
 
     1. Make sure all files are committed in Git
     2. Have the repository on GitHub, GitLab, or Bitbucket
     3. Make a local copy of the folder as extra safety: `cp -r my-project my-project-backup`
 
-    If something unexpected happens, `git restore .` fixes it.
+    Check your backup before restoring files.
 
 ---
 
