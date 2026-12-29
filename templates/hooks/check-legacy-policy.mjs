@@ -80,7 +80,7 @@ function main() {
   const rel = relative(projectRoot, abs).replace(/\\/g, '/');
 
   // Fora da raiz do projeto: fora da jurisdição desta política
-  if (rel.startsWith('..') || isAbsolute(rel)) process.exit(0);
+  if (rel === '..' || rel.startsWith('../') || isAbsolute(rel)) process.exit(0);
 
   // A config só muda pela mão do usuário (EC-07): agente nunca escreve nela.
   // Comparação sem distinção de caixa: macOS (APFS) e Windows (NTFS) tratam
