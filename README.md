@@ -19,6 +19,15 @@ Reversa is a specification reverse-engineering framework. Install it inside a le
 
 ---
 
+> [!WARNING]
+> ### Upstream divergence: npm × GitHub
+>
+> **This repository is a hardened baseline of Reversa, and upstream releases obtained from npm and from GitHub can differ.** Example (2026-12-29): npm `reversa@1.3.7` was published from commit `a145ecda` (not present on GitHub), while GitHub `main` is still 1.3.6; the branch `chore/sync-impeccable` also bumps to 1.3.7 with a different Impeccable version. Treat npm and GitHub as separate sources and check provenance before comparing or upgrading. Evidence, policy and the suggested upstream fix are in [docs/upstream-divergence/](docs/upstream-divergence/README.md).
+>
+> Our baseline takes what is useful, evaluates it, fixes it and integrates it here; we do not rely on either source being in sync.
+
+---
+
 ## Why Reversa exists
 
 Most production systems carry years of accumulated knowledge: implicit business rules, undocumented architectural decisions, critical logic buried in code nobody wants to touch. That knowledge exists, but it's trapped.
