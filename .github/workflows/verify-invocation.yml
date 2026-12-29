@@ -8,20 +8,52 @@ name: Verify invocation axis
 on:
   push:
     paths:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/sync-impeccable.yml'
       - 'agents/**'
+      - 'bin/**'
+      - 'lib/**'
+      - 'templates/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tests/**'
+      - 'scripts/run-tests.mjs'
+      - 'scripts/gen-agents-help-catalog.mjs'
+      - '.github/workflows/verify-invocation.yml'
       - 'scripts/verify-invocation.py'
       - 'scripts/test-installer-transport.mjs'
-      - '.github/workflows/verify-invocation.yml'
+      - 'scripts/test-code-express-compat.mjs'
   pull_request:
     paths:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/sync-impeccable.yml'
       - 'agents/**'
+      - 'bin/**'
+      - 'lib/**'
+      - 'templates/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tests/**'
+      - 'scripts/run-tests.mjs'
+      - 'scripts/gen-agents-help-catalog.mjs'
+      - '.github/workflows/verify-invocation.yml'
       - 'scripts/verify-invocation.py'
       - 'scripts/test-installer-transport.mjs'
+      - 'scripts/test-code-express-compat.mjs'
   workflow_dispatch:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: ['18.20.2', '20', '22']
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,8 +61,12 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Verificar eixo de invocação
-        run: python3 scripts/verify-invocation.py
-      - name: Smoke test de transporte do installer
-        run: node scripts/test-installer-transport.mjs
+          node-version: ${{ matrix.node }}
+      - name: Instalar dependências
+        run: npm ci
+      - name: Verificar (eixo de invocação + transporte + code-express)
+        run: npm run verify
+      - run: npm test
+      - name: Conferir catálogo de agentes
+        if: hashFiles('scripts/gen-agents-help-catalog.mjs') != ''
+        run: node scripts/gen-agents-help-catalog.mjs --check
