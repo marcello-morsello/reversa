@@ -53,6 +53,7 @@ test('returns false when no modified file is inside .reversa', () => {
 test('cleanupReversaDir keeps only the modified files and prunes the rest of .reversa', (t) => {
   const dir = tempProject(t);
   writeTree(dir, REVERSA_TREE);
+  saveManifest(dir, buildManifest(dir, Object.keys(REVERSA_TREE)));
 
   const result = cleanupReversaDir(dir, ['.reversa/hooks.yml', 'CLAUDE.md']);
 
@@ -65,6 +66,7 @@ test('cleanupReversaDir keeps only the modified files and prunes the rest of .re
 test('cleanupReversaDir keeps nested modified files given with Windows separators', (t) => {
   const dir = tempProject(t);
   writeTree(dir, REVERSA_TREE);
+  saveManifest(dir, buildManifest(dir, Object.keys(REVERSA_TREE)));
 
   const result = cleanupReversaDir(dir, ['.reversa\\templates\\roadmap-template.md']);
 
@@ -75,6 +77,7 @@ test('cleanupReversaDir keeps nested modified files given with Windows separator
 test('cleanupReversaDir removes .reversa entirely when nothing inside was modified', (t) => {
   const dir = tempProject(t);
   writeTree(dir, REVERSA_TREE);
+  saveManifest(dir, buildManifest(dir, Object.keys(REVERSA_TREE)));
 
   assert.deepEqual(cleanupReversaDir(dir, ['CLAUDE.md']), { removed: true, kept: [] });
   assert.equal(existsSync(join(dir, '.reversa')), false);
@@ -106,7 +109,7 @@ test('uninstall keeps the modified files inside .reversa and says so before conf
   }
 
   const lines = out.join('\n').replace(/\u001b\[[0-9;]*m/g, '').split('\n');
-  assert.ok(lines.some(l => /✎\s+\.reversa\/\s+\(only the files with changes are kept\)/.test(l)), lines.join('\n'));
+  assert.ok(lines.some(l => /✎\s+\.reversa\/\s+\(modified and untracked files are kept\)/.test(l)), lines.join('\n'));
   assert.ok(!lines.some(l => /✗\s+\.reversa\/\s*$/.test(l)), 'preview must not announce removing .reversa/');
   assert.deepEqual(listFiles(join(dir, '.reversa')), ['hooks.yml', 'reversa-config.json']);
   assert.equal(readFileSync(join(dir, '.reversa', 'hooks.yml'), 'utf8'), hooks);
