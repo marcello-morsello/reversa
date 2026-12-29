@@ -136,8 +136,18 @@ function main() {
 
   let projectRoot, rel, abs;
   try {
-    projectRoot = realpathSync(payload.cwd ?? process.cwd());
-    abs = resolve(projectRoot, target);
+    const cwd = realpathSync(payload.cwd ?? process.cwd());
+    projectRoot = process.env.CLAUDE_PROJECT_DIR;
+    if (!projectRoot) {
+      projectRoot = cwd;
+      while (!existsSync(join(projectRoot, '.reversa'))) {
+        const parent = dirname(projectRoot);
+        if (parent === projectRoot) deny('Não foi possível localizar a raiz do projeto Reversa.');
+        projectRoot = parent;
+      }
+    }
+    projectRoot = realpathSync(projectRoot);
+    abs = resolve(cwd, target);
     rel = physicalRelative(projectRoot, abs);
     if (rel === null) {
       const logical = relative(projectRoot, abs);
