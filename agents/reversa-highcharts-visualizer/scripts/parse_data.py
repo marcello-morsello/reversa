@@ -16,6 +16,7 @@ Saída:
 
 import sys
 import json
+import math
 import argparse
 import io
 from pathlib import Path
@@ -37,7 +38,7 @@ def detect_encoding(filepath: str) -> str:
 def parse_number(value: str) -> float | None:
     """Converte string para número, tratando formatos BR e US."""
     if not value or not isinstance(value, str):
-        return value if isinstance(value, (int, float)) else None
+        return value if isinstance(value, (int, float)) and math.isfinite(value) else None
     value = value.strip().replace(' ', '')
     # Formato BR: 1.234,56
     if ',' in value and '.' in value and value.rindex(',') > value.rindex('.'):
@@ -52,7 +53,8 @@ def parse_number(value: str) -> float | None:
     for symbol in ['R$', '$', '€', '£', '%']:
         value = value.replace(symbol, '')
     try:
-        return float(value)
+        number = float(value)
+        return number if math.isfinite(number) else None
     except ValueError:
         return None
 
@@ -114,7 +116,7 @@ def parse_csv(filepath: str, encoding: str = 'utf-8', delimiter: str = None) -> 
 def parse_json_data(filepath: str) -> dict:
     """Parseia JSON para formato Highcharts."""
     with open(filepath, 'r', encoding='utf-8') as f:
-        data = json.load(f)
+        data = json.load(f, parse_float=parse_number, parse_constant=lambda _: None)
 
     # Se já é formato Highcharts, retornar direto
     if isinstance(data, dict) and 'series' in data:
@@ -181,7 +183,7 @@ def parse_excel(filepath: str, sheet: str = None) -> dict:
         for row in data_rows:
             val = row[col_idx] if col_idx < len(row) else 0
             if isinstance(val, (int, float)):
-                values.append(val)
+                values.append(val if math.isfinite(val) else 0)
             else:
                 parsed = parse_number(str(val)) if val else 0
                 values.append(parsed or 0)
@@ -238,7 +240,7 @@ def main():
         for s in result['series']:
             print(f"[INFO]   Série '{s['name']}': {len(s['data'])} pontos", file=sys.stderr)
 
-    output = json.dumps(result, ensure_ascii=False, indent=2)
+    output = json.dumps(result, allow_nan=False, ensure_ascii=False, indent=2)
 
     if args.output:
         with open(args.output, 'w', encoding='utf-8') as f:
