@@ -8,10 +8,8 @@
 //
 // Instalação: ver README.md nesta pasta.
 
-import { readFileSync, existsSync } from 'node:fs';
-import { join, resolve, relative, isAbsolute } from 'node:path';
-
-import { statSync as statIdentity } from 'node:fs';
+import { realpathSync, statSync, lstatSync, readFileSync, existsSync } from 'node:fs';
+import { basename, dirname, sep, join, resolve, relative, isAbsolute } from 'node:path';
 
 const CONFIG_REL = '.reversa/reversa-config.json';
 
@@ -63,8 +61,8 @@ function insideFolder(projectRoot, rel, folder) {
   if (folder.toLowerCase() === '.reversa' || parts.length <= depth) return false;
   if (head.toLowerCase() !== folder.toLowerCase()) return false;
   try {
-    const a = statIdentity(join(projectRoot, head), { bigint: true });
-    const b = statIdentity(join(projectRoot, folder), { bigint: true });
+    const a = statSync(join(projectRoot, head), { bigint: true });
+    const b = statSync(join(projectRoot, folder), { bigint: true });
     return a.isDirectory() && a.dev === b.dev && a.ino === b.ino;
   } catch {
     return false;
@@ -92,6 +90,26 @@ function isValidPattern(p) {
   return true;
 }
 
+// Resolve links even for new files. Mount aliases can have different real paths.
+function physicalRelative(root, target) {
+  const identity = statSync(root, { bigint: true });
+  const parts = [];
+  let current = target;
+  while (!lstatSync(current, { throwIfNoEntry: false })) {
+    if (dirname(current) === current) throw new Error('Missing root');
+    parts.unshift(basename(current));
+    current = dirname(current);
+  }
+  current = realpathSync(current);
+  while (true) {
+    const entry = statSync(current, { bigint: true });
+    if (entry.dev === identity.dev && entry.ino === identity.ino) return parts.join('/');
+    if (dirname(current) === current) return null;
+    parts.unshift(basename(current));
+    current = dirname(current);
+  }
+}
+
 function main() {
   const payload = JSON.parse(readFileSync(0, 'utf8'));
   const toolName = payload?.tool_name;
@@ -101,12 +119,19 @@ function main() {
   const target = payload.tool_input?.file_path ?? payload.tool_input?.notebook_path;
   if (!target || typeof target !== 'string') deny('Caminho de escrita inválido.');
 
-  const projectRoot = resolve(payload.cwd ?? process.cwd());
-  const abs = isAbsolute(target) ? resolve(target) : resolve(projectRoot, target);
-  const rel = relative(projectRoot, abs).replace(/\\/g, '/');
-
-  // Fora da raiz do projeto: fora da jurisdição desta política
-  if (rel === '..' || rel.startsWith('../') || isAbsolute(rel)) process.exit(0);
+  let projectRoot, rel;
+  try {
+    projectRoot = realpathSync(payload.cwd ?? process.cwd());
+    const abs = resolve(projectRoot, target);
+    rel = physicalRelative(projectRoot, abs);
+    if (rel === null) {
+      const logical = relative(projectRoot, abs);
+      if (logical === '..' || logical.startsWith('..' + sep) || isAbsolute(logical)) process.exit(0);
+      deny('O destino aponta para fora do projeto.');
+    }
+  } catch {
+    deny('Não foi possível verificar o caminho físico do destino.');
+  }
 
   // A config só muda pela mão do usuário (EC-07): agente nunca escreve nela.
   // Comparação sem distinção de caixa: macOS (APFS) e Windows (NTFS) tratam
