@@ -25,20 +25,20 @@ npx github:marcello-morsello/reversa status
 
 ## Statistics
 
-Snapshot collected: **2026-12-29T23:56:28Z** (UTC).
+Snapshot collected: **2026-12-30T02:36:48Z** (UTC).
 
 | Metric | Value |
 |---|---|
-| Baseline commit | `57fc77ed` (snapshot) |
+| Baseline commit | `1cb8c4e5` (snapshot) |
 | Fork package version | `1.3.8-ma2is.1` |
 | Upstream GitHub `main` reference | `0d4e01d` (1.3.6) |
-| Ahead of upstream `main` | **304 commits** (0 behind) |
-| Diverging files | **230** |
-| Diff vs upstream `main` | **+6,972 / −2,962** lines |
+| Ahead of upstream `main` | **308 commits** (0 behind) |
+| Diverging files | **245** |
+| Diff vs upstream `main` | **+6,568 / −3,038** lines |
 | Minimal hardening PRs open upstream | **85** |
 | Hardening PRs merged by upstream | **0** (12 closed without merge/superseded) |
-| Regression test files in `tests/` | **88** (this fork created the suite; upstream has no `tests/` directory) |
-| Test cases | **218** — 216 pass, 2 skipped (pwsh), 0 fail |
+| Regression test files in `tests/` | **89** (this fork created the suite; upstream has no `tests/` directory) |
+| Test cases | **222** — 220 pass, 2 skipped (pwsh), 0 fail |
 
 Full hardening inventory and refresh instructions: [`docs/upstream-divergence/hardening-stats.md`](docs/upstream-divergence/hardening-stats.md).
 
@@ -49,7 +49,8 @@ Full hardening inventory and refresh instructions: [`docs/upstream-divergence/ha
 - **Hook / policy:** fails closed on malformed input, protects policy config and path identities, project-root and path normalization, policy edit restrictions.
 - **Skills / docs:** checked command/producer references, agents-help catalog consistency, installation docs, missing templates and resources.
 - **Front-end / vendor:** Impeccable v4.13.22 via branch `chore/sync-impeccable` with catalog regeneration.
-- **Regression suite:** 88 test files covering the fixes above.
+- **Regression suite:** 89 test files covering the fixes above.
+- **Distribution origin:** GitHub fork (`npx github:marcello-morsello/reversa`), no npm publication; fork version `1.3.8-ma2is.1`.
 
 ## Policy
 
