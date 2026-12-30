@@ -5,7 +5,7 @@
 
 > 📄 **Paper:** [Reversa: A Reverse Documentation Engineering Framework for Converting Legacy Software into Operational Specifications for AI Agents](https://arxiv.org/abs/2605.18684) — Macedo & da Costa, May 2026.
 
-[![Reversa paper](https://raw.githubusercontent.com/sandeco/reversa/main/docs/img/reversa-paper.png)](https://arxiv.org/abs/2605.18684)
+[![Reversa paper](https://raw.githubusercontent.com/marcello-morsello/reversa/main/docs/img/reversa-paper.png)](https://arxiv.org/abs/2605.18684)
 
 [![English Docs](https://img.shields.io/badge/DOCS-English-009c3b?style=for-the-badge&logo=material-for-mkdocs&logoColor=white&labelColor=2d2d2d)](https://sandeco.github.io/reversa/)<br>
 [![Português Docs](https://img.shields.io/badge/DOCS-Portugu%C3%AAs-ffcc00?style=for-the-badge&logo=material-for-mkdocs&logoColor=black&labelColor=2d2d2d)](https://sandeco.github.io/reversa/pt/)<br>
@@ -15,7 +15,7 @@ Reversa is a specification reverse-engineering framework. Install it inside a le
 
 ---
 
-![Reversa installer](https://raw.githubusercontent.com/sandeco/reversa/main/docs/img/reversa-installer.png)
+![Reversa installer](https://raw.githubusercontent.com/marcello-morsello/reversa/main/docs/img/reversa-installer.png)
 
 ---
 
@@ -49,7 +49,7 @@ The result is not documentation for humans to read. These are **operational cont
 In the root of the legacy project:
 
 ```bash
-npx reversa install
+npx github:marcello-morsello/reversa install
 ```
 
 The installer will:
@@ -275,7 +275,7 @@ Reversa ships **[Impeccable](https://github.com/pbakaus/impeccable)** as its Fro
 
 Start with `/impeccable init` once per project, then `/impeccable <command> <target>` (e.g. `/impeccable critique landing`, `/impeccable polish settings`). The first run downloads the Impeccable engine binary into `~/.impeccable/bin`; no Node runtime is required.
 
-The copy under `agents/impeccable/` is synced verbatim from the upstream release tags by `scripts/sync-impeccable.mjs`; a daily GitHub Action opens a pull request whenever Impeccable publishes a new release, so `npx reversa update` always carries the current version. Source, version and commit are recorded in `agents/impeccable/reversa-bundle.json`.
+The copy under `agents/impeccable/` is synced verbatim from the upstream release tags by `scripts/sync-impeccable.mjs`; a daily GitHub Action opens a pull request whenever Impeccable publishes a new release, so `npx github:marcello-morsello/reversa update` always carries the current version. Source, version and commit are recorded in `agents/impeccable/reversa-bundle.json`.
 
 ### Translators (input adapters)
 
@@ -441,11 +441,11 @@ Every statement in the specs is marked with:
 ## CLI commands
 
 ```bash
-npx reversa install      # Install Reversa in the project (all agents)
-npx reversa status       # Show current analysis state
-npx reversa update       # Update everything to the latest version (all agents)
-npx reversa add-engine   # Add support for a new engine
-npx reversa uninstall    # Remove Reversa from the project
+npx github:marcello-morsello/reversa install      # Install Reversa in the project (all agents)
+npx github:marcello-morsello/reversa status       # Show current analysis state
+npx github:marcello-morsello/reversa update       # Update everything to the latest version (all agents)
+npx github:marcello-morsello/reversa add-engine   # Add support for a new engine
+npx github:marcello-morsello/reversa uninstall    # Remove Reversa from the project
 ```
 
 The `update` command uses SHA-256 hashes to detect edits. Back up customized files before updating.
@@ -480,7 +480,7 @@ Review the `uninstall` preview and back up any files you added inside installed 
 Contributions are welcome. Open an issue to discuss before submitting a PR.
 
 ```bash
-git clone https://github.com/sandeco/reversa.git
+git clone https://github.com/marcello-morsello/reversa.git
 cd reversa
 npm install
 ```

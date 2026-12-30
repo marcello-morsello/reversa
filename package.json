@@ -1,6 +1,6 @@
 {
   "name": "reversa",
-  "version": "1.3.7",
+  "version": "1.3.8-ma2is.1",
   "description": "Transform legacy systems into executable specifications for AI coding agents",
   "bin": {
     "reversa": "bin/reversa.js"
@@ -27,17 +27,18 @@
     "lib/",
     "templates/",
     "README.md",
+    "README-hardened.md",
     "LICENSE"
   ],
-  "author": "sandeco",
+  "author": "Marcello Morsello",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sandeco/reversa.git"
+    "url": "git+https://github.com/marcello-morsello/reversa.git"
   },
-  "homepage": "https://github.com/sandeco/reversa",
+  "homepage": "https://github.com/marcello-morsello/reversa",
   "bugs": {
-    "url": "https://github.com/sandeco/reversa/issues"
+    "url": "https://github.com/marcello-morsello/reversa/issues"
   },
   "engines": {
     "node": ">=18.20.2"

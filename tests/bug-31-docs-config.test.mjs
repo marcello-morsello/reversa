@@ -31,7 +31,7 @@ test('CLI docs cover export-diagrams and every team of the install summary', () 
   for (const file of ['docs/cli.md', 'docs/cli.pt.md', 'docs/cli.es.md']) {
     const txt = read(file);
     assert.match(txt, /^### `export-diagrams`$/m, `${file} has no export-diagrams section`);
-    assert.match(txt, /npx reversa export-diagrams \[--format=svg\|png\] \[--output=<[^>]+>\]/, file);
+    assert.match(txt, /npx github:marcello-morsello\/reversa export-diagrams \[--format=svg\|png\] \[--output=<[^>]+>\]/, file);
     assert.match(txt, /@mermaid-js\/mermaid-cli/, file);
     const teams = /\((Discovery, [^)]*)\)\.$/m.exec(txt);
     assert.ok(teams, `${file}: team list not found`);

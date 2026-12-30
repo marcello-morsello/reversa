@@ -26,7 +26,7 @@ if (!command || command === '--help' || command === '-h') {
 
   reversa v${pkg.version}
 
-  Uso: npx reversa <comando>
+  Uso: npx github:marcello-morsello/reversa <comando>
 
   Comandos:
     install            Instala o Reversa no projeto atual (todos os agentes)
@@ -45,7 +45,7 @@ if (!command || command === '--help' || command === '-h') {
     /reversa-migrate  Planeja a migração de um sistema legado
     /reversa-docs     Gera o mini-site visual da documentação
 
-  Documentação: https://github.com/sandeco/reversa
+  Documentação: https://github.com/marcello-morsello/reversa
   `);
   process.exit(0);
 }
@@ -57,7 +57,7 @@ if (command === '--version' || command === '-v') {
 
 if (!commands[command]) {
   console.error(`\n  Comando desconhecido: "${command}"`);
-  console.error('  Execute "npx reversa --help" para ver os comandos disponíveis.\n');
+  console.error('  Execute "npx github:marcello-morsello/reversa --help" para ver os comandos disponíveis.\n');
   process.exit(1);
 }
 

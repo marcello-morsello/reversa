@@ -9,7 +9,7 @@ Se `user_name` já estiver preenchido (instalação via CLI), pule a seção **3
 ## 2. Verificação de versão
 
 Compare `.reversa/version` com o npm registry. Se houver versão mais nova, informe discretamente:
-> "💡 Nova versão disponível. Execute `npx reversa update` quando quiser atualizar."
+> "💡 Nova versão disponível. Execute `npx github:marcello-morsello/reversa update` quando quiser atualizar."
 
 ## 3. Coleta de informações (somente se state.json estiver vazio)
 

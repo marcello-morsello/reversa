@@ -85,7 +85,7 @@ test('update records the local package version when the registry is ahead of it'
 
   assert.equal(readVersion(dir), PKG_VERSION);
   assert.equal(readState(dir).version, PKG_VERSION);
-  assert.match(out, /npx reversa@latest update/, 'warns that the running package is behind the registry');
+  assert.match(out, /npx github:marcello-morsello\/reversa update/, 'warns that the running package is behind the fork origin');
 });
 
 test('update records the local package version when npm is offline', async (t) => {

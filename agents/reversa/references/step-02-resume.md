@@ -50,7 +50,7 @@ Leia `.reversa/state.json` e `.reversa/plan.md`.
 ## 2. Verificação de versão
 
 Compare `.reversa/version` com o npm registry. Se houver versão mais nova, informe discretamente:
-> "💡 Nova versão disponível. Execute `npx reversa update` quando quiser atualizar."
+> "💡 Nova versão disponível. Execute `npx github:marcello-morsello/reversa update` quando quiser atualizar."
 
 ## 3. Saudação
 

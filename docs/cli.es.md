@@ -1,6 +1,6 @@
 # CLI
 
-Reversa tiene un CLI simple para gestionar la instalación y el ciclo de vida de los agentes en tu proyecto. Todos los comandos se ejecutan con `npx reversa` en la raíz del proyecto.
+Reversa tiene un CLI simple para gestionar la instalación y el ciclo de vida de los agentes en tu proyecto. Todos los comandos se ejecutan con `npx github:marcello-morsello/reversa` en la raíz del proyecto.
 
 ---
 
@@ -30,7 +30,7 @@ Formato esperado:
 ### `install`
 
 ```bash
-npx reversa install
+npx github:marcello-morsello/reversa install
 ```
 
 Instala Reversa en el proyecto heredado actual. Detecta los motores presentes, pregunta tus preferencias y crea toda la estructura necesaria.
@@ -53,7 +53,7 @@ No existe selección de agentes: el instalador siempre instala **todos** los age
 ### `status`
 
 ```bash
-npx reversa status
+npx github:marcello-morsello/reversa status
 ```
 
 Muestra la fase actual y las fases completadas y pendientes.
@@ -65,7 +65,7 @@ Muestra la fase actual y las fases completadas y pendientes.
 ### `update`
 
 ```bash
-npx reversa update
+npx github:marcello-morsello/reversa update
 ```
 
 Actualiza todo a la versión más reciente de Reversa: todos los agentes del paquete se reinstalan, incluyendo agentes que no existían cuando instalaste.
@@ -77,7 +77,7 @@ El comando es inteligente: verifica el manifiesto SHA-256 de cada archivo y nunc
 ### `add-engine`
 
 ```bash
-npx reversa add-engine
+npx github:marcello-morsello/reversa add-engine
 ```
 
 Agrega soporte para un motor de IA que no estaba presente cuando instalaste.
@@ -87,7 +87,7 @@ Agrega soporte para un motor de IA que no estaba presente cuando instalaste.
 ### `uninstall`
 
 ```bash
-npx reversa uninstall
+npx github:marcello-morsello/reversa uninstall
 ```
 
 Elimina Reversa del proyecto: borra los archivos creados por la instalación.
@@ -100,7 +100,7 @@ Elimina Reversa del proyecto: borra los archivos creados por la instalación.
 ### `export-diagrams`
 
 ```bash
-npx reversa export-diagrams [--format=svg|png] [--output=<carpeta>]
+npx github:marcello-morsello/reversa export-diagrams [--format=svg|png] [--output=<carpeta>]
 ```
 
 Exporta como imagen los diagramas Mermaid de las especificaciones: cada bloque de código `mermaid` de los archivos `.md` de la carpeta de salida (`_reversa_sdd/` por defecto) se convierte en un archivo.
