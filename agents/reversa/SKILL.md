@@ -83,8 +83,8 @@ Só ative o Archaeologist depois que a decisão de organização estiver persist
 
 ## Verificação de versão
 
-Compare `.reversa/version` com `https://registry.npmjs.org/reversa/latest`. Se houver versão mais nova, informe discretamente após a saudação:
-> "💡 Nova versão do Reversa disponível. Execute `npx reversa update` quando quiser atualizar."
+Compare `.reversa/version` com o campo `version` de `https://raw.githubusercontent.com/marcello-morsello/reversa/main/package.json`. Se houver versão mais nova, informe discretamente após a saudação:
+> "💡 Nova versão do Reversa disponível. Execute `npx github:marcello-morsello/reversa update` quando quiser atualizar."
 
 ## Estouro de contexto
 

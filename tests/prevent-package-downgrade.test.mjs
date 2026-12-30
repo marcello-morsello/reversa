@@ -32,7 +32,7 @@ for (const online of [false, true]) {
     `;
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], { cwd, encoding: 'utf8' });
     assert.doesNotMatch(result.stderr, /unexpected registry request/);
-    assert.match(result.stderr, /npx reversa@latest update/);
+    assert.match(result.stderr, /npx github:marcello-morsello\/reversa update/);
     assert.equal(result.status, 1);
     assert.equal(readFileSync(path, 'utf8'), state);
     assert.equal(readFileSync(join(cwd, '.reversa/version'), 'utf8'), '99.0.0');
