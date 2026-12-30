@@ -1,6 +1,6 @@
 # Hardening statistics and inventory
 
-Snapshot collected: **2026-12-29T22:52:39Z** (UTC; 19:52:39 -03).
+Snapshot collected: **2026-12-30T02:36:48Z** (UTC; 2026-12-29 23:36:48 -03).
 
 ## Baseline vs official sources
 
@@ -8,12 +8,12 @@ Snapshot collected: **2026-12-29T22:52:39Z** (UTC; 19:52:39 -03).
 |---|---|---|---|
 | npm `reversa@latest` (official release) | 1.3.7 | `a145ecda027d` (not on GitHub) | published 2026-12-07T00:39:04Z |
 | GitHub `sandeco/reversa` main (secondary) | 1.3.6 | `0d4e01d9f289` | 2026-10-21T15:26:52Z |
-| Our baseline `marcello-morsello/reversa` main | 1.3.7 (branch label; see divergence doc) | `230614f263ed` | 2026-12-29T22:51:36Z |
+| Our baseline `marcello-morsello/reversa` main | 1.3.8-ma2is.1 | `1cb8c4e5` | 2026-12-29T02:36Z |
 
-- Ahead of GitHub main: **298 commits**, **0 behind**.
-- Files differing from GitHub main: **228**; **+7156 / -2962** lines (GitHub compare API).
+- Ahead of GitHub main: **308 commits**, **0 behind**.
+- Files differing from GitHub main: **245**; **+6568 / -3038** lines (GitHub compare API).
 - Upstream PRs by us: **85 open**, **0 merged upstream**, **12 closed without merge** (superseded).
-- Regression test files in our `tests/`: **88**; last full local run: **216 pass, 2 skipped (pwsh), 0 fail** of 218.
+- Regression test files in our `tests/`: **89**; last full local run: **220 pass, 2 skipped (pwsh), 0 fail** of 222.
 
 ## Hardening inventory (minimal PRs proposed upstream)
 
@@ -113,6 +113,7 @@ Each open PR below is one hardening item. The hardened fork baseline integrates 
 - PR **#137** / issue #28 fix merged into the baseline at `0ca63471` (`26fd463f`), with `tests/skill-references.test.mjs`.
 - PR **#136** consolidated proposal for the #26 residual (consolidates #48/#99/#130); open upstream, not merged upstream; `tests/issue-26-update-version.test.mjs` 7 cases.
 - Divergence record and README warning: `docs/upstream-divergence/` (merged `a1431a2e`) and README block (merged `230614f2`).
+- Fork distribution origin moved to GitHub (no npm publication): commands use `npx github:marcello-morsello/reversa`, version checks read raw `main/package.json`, fork package version `1.3.8-ma2is.1`; `tests/github-origin.test.mjs`.
 
 ## How to refresh
 
